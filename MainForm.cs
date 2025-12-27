@@ -1,13 +1,14 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Text.Json;
 using System.Windows.Forms;
 
 namespace DesktopHachimi
 {
     public partial class MainForm : Form
     {
-        private const string ConfigFile = "config.txt";
+        private const string ConfigFile = "config.json";
         private string gifPath = "maodie.gif";
         private double sizeScale = 1.0;
 
@@ -30,22 +31,45 @@ namespace DesktopHachimi
         {
             if (File.Exists(ConfigFile))
             {
-                var lines = File.ReadAllLines(ConfigFile);
-                if (lines.Length > 0)
+                try
                 {
-                    gifPath = lines[0].Trim();
+                    var json = File.ReadAllText(ConfigFile);
+                    var config = JsonSerializer.Deserialize<ConfigData>(json);
+                    if (config != null)
+                    {
+                        if (!string.IsNullOrEmpty(config.GifPath))
+                        {
+                            gifPath = config.GifPath;
+                        }
+                        if (config.SizeScale >= 0.5 && config.SizeScale <= 3.0)
+                        {
+                            sizeScale = config.SizeScale;
+                        }
+                        if (config.X.HasValue && config.Y.HasValue)
+                        {
+                            this.Location = new Point(config.X.Value, config.Y.Value);
+                        }
+                    }
                 }
-                if (lines.Length > 1 && double.TryParse(lines[1].Trim(), out double size))
+                catch
                 {
-                    sizeScale = Math.Max(0.5, Math.Min(3.0, size));
+                    // If config is corrupted, use defaults
                 }
             }
         }
 
         private void SaveConfig()
         {
-            var configLines = new[] { gifPath, sizeScale.ToString("F1") };
-            File.WriteAllLines(ConfigFile, configLines);
+            var config = new ConfigData
+            {
+                GifPath = gifPath,
+                SizeScale = sizeScale,
+                X = this.Location.X,
+                Y = this.Location.Y
+            };
+            var options = new JsonSerializerOptions { WriteIndented = true };
+            var json = JsonSerializer.Serialize(config, options);
+            File.WriteAllText(ConfigFile, json);
         }
 
         private void LoadGif()
@@ -119,7 +143,25 @@ namespace DesktopHachimi
 
         private void pictureBox_MouseUp(object sender, MouseEventArgs e)
         {
-            isMouseDown = false;
+            if (isMouseDown)
+            {
+                isMouseDown = false;
+                SaveConfig(); // Save position after dragging
+            }
         }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            SaveConfig();
+            base.OnFormClosing(e);
+        }
+    }
+
+    public class ConfigData
+    {
+        public string GifPath { get; set; } = "maodie.gif";
+        public double SizeScale { get; set; } = 1.0;
+        public int? X { get; set; }
+        public int? Y { get; set; }
     }
 }
