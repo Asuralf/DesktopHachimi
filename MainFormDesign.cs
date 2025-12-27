@@ -18,8 +18,8 @@ namespace DesktopHachimi
             this.SuspendLayout();
 
             // pictureBox
-            this.pictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.pictureBox.Dock = System.Windows.Forms.DockStyle.None;
+            this.pictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox.ContextMenuStrip = this.contextMenu;
             this.pictureBox.MouseDown += new System.Windows.Forms.MouseEventHandler(this.pictureBox_MouseDown);
             this.pictureBox.MouseMove += new System.Windows.Forms.MouseEventHandler(this.pictureBox_MouseMove);
@@ -32,11 +32,11 @@ namespace DesktopHachimi
             });
 
             // settingsMenuItem
-            this.settingsMenuItem.Text = "设置";
+            this.settingsMenuItem.Text = "Settings";
             this.settingsMenuItem.Click += new System.EventHandler(this.settingsMenuItem_Click);
 
             // exitMenuItem
-            this.exitMenuItem.Text = "退出";
+            this.exitMenuItem.Text = "Exit";
             this.exitMenuItem.Click += new System.EventHandler(this.exitMenuItem_Click);
 
             // MainForm
