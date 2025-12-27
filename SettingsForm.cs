@@ -35,7 +35,7 @@ namespace DesktopHachimi
             Location = new Point((screenWidth - Width) / 2, (screenHeight - Height) / 2);
         }
 
-        private void selectGifButton_Click(object sender, EventArgs e)
+        private void selectGifButton_Click(object? sender, EventArgs e)
         {
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
             {
@@ -49,7 +49,7 @@ namespace DesktopHachimi
             }
         }
 
-        private void okButton_Click(object sender, EventArgs e)
+        private void okButton_Click(object? sender, EventArgs e)
         {
             // Parse size scale
             if (double.TryParse(sizeComboBox.SelectedItem?.ToString(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double size))

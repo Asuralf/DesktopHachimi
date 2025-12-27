@@ -77,7 +77,7 @@ namespace DesktopHachimi
             if (File.Exists(gifPath))
             {
                 // Dispose previous image if exists
-                if (pictureBox.Image != null)
+                if (pictureBox!.Image != null)
                 {
                     pictureBox.Image.Dispose();
                 }
@@ -99,7 +99,7 @@ namespace DesktopHachimi
             }
         }
 
-        private void settingsMenuItem_Click(object sender, EventArgs e)
+        private void settingsMenuItem_Click(object? sender, EventArgs e)
         {
             using (var settingsForm = new SettingsForm(gifPath, sizeScale))
             {
@@ -114,7 +114,7 @@ namespace DesktopHachimi
             }
         }
 
-        private void exitMenuItem_Click(object sender, EventArgs e)
+        private void exitMenuItem_Click(object? sender, EventArgs e)
         {
             Application.Exit();
         }
@@ -122,7 +122,7 @@ namespace DesktopHachimi
         private Point mouseOffset;
         private bool isMouseDown = false;
 
-        private void pictureBox_MouseDown(object sender, MouseEventArgs e)
+        private void pictureBox_MouseDown(object? sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
             {
@@ -131,7 +131,7 @@ namespace DesktopHachimi
             }
         }
 
-        private void pictureBox_MouseMove(object sender, MouseEventArgs e)
+        private void pictureBox_MouseMove(object? sender, MouseEventArgs e)
         {
             if (isMouseDown)
             {
@@ -141,7 +141,7 @@ namespace DesktopHachimi
             }
         }
 
-        private void pictureBox_MouseUp(object sender, MouseEventArgs e)
+        private void pictureBox_MouseUp(object? sender, MouseEventArgs e)
         {
             if (isMouseDown)
             {

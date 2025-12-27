@@ -2,16 +2,16 @@ namespace DesktopHachimi
 {
     partial class MainForm
     {
-        private System.ComponentModel.IContainer components = null;
+        private System.ComponentModel.IContainer? components = null;
 
-        private PictureBox pictureBox;
-        private ContextMenuStrip contextMenu;
-        private ToolStripMenuItem settingsMenuItem;
-        private ToolStripMenuItem exitMenuItem;
-        private NotifyIcon notifyIcon;
-        private ContextMenuStrip trayContextMenu;
-        private ToolStripMenuItem traySettingsMenuItem;
-        private ToolStripMenuItem trayExitMenuItem;
+        private PictureBox? pictureBox;
+        private ContextMenuStrip? contextMenu;
+        private ToolStripMenuItem? settingsMenuItem;
+        private ToolStripMenuItem? exitMenuItem;
+        private NotifyIcon? notifyIcon;
+        private ContextMenuStrip? trayContextMenu;
+        private ToolStripMenuItem? traySettingsMenuItem;
+        private ToolStripMenuItem? trayExitMenuItem;
 
         private void InitializeComponent()
         {
@@ -33,23 +33,23 @@ namespace DesktopHachimi
             pictureBox.Dock = System.Windows.Forms.DockStyle.None;
             pictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             pictureBox.ContextMenuStrip = contextMenu;
-            pictureBox.MouseDown += new MouseEventHandler(pictureBox_MouseDown);
-            pictureBox.MouseMove += new MouseEventHandler(pictureBox_MouseMove);
-            pictureBox.MouseUp += new MouseEventHandler(pictureBox_MouseUp);
+            pictureBox.MouseDown += new MouseEventHandler(pictureBox_MouseDown!);
+            pictureBox.MouseMove += new MouseEventHandler(pictureBox_MouseMove!);
+            pictureBox.MouseUp += new MouseEventHandler(pictureBox_MouseUp!);
 
             // contextMenu
             contextMenu.Items.AddRange(new ToolStripItem[] {
-                settingsMenuItem,
-                exitMenuItem
+                settingsMenuItem!,
+                exitMenuItem!
             });
 
             // settingsMenuItem
             settingsMenuItem.Text = "Settings";
-            settingsMenuItem.Click += new EventHandler(settingsMenuItem_Click);
+            settingsMenuItem.Click += new EventHandler(settingsMenuItem_Click!);
 
             // exitMenuItem
             exitMenuItem.Text = "Exit";
-            exitMenuItem.Click += new EventHandler(exitMenuItem_Click);
+            exitMenuItem.Click += new EventHandler(exitMenuItem_Click!);
 
             // notifyIcon
             try
@@ -76,16 +76,16 @@ namespace DesktopHachimi
 
             // traySettingsMenuItem
             traySettingsMenuItem.Text = "Settings";
-            traySettingsMenuItem.Click += new EventHandler(settingsMenuItem_Click);
+            traySettingsMenuItem.Click += new EventHandler(settingsMenuItem_Click!);
 
             // trayExitMenuItem
             trayExitMenuItem.Text = "Exit";
-            trayExitMenuItem.Click += new EventHandler(exitMenuItem_Click);
+            trayExitMenuItem.Click += new EventHandler(exitMenuItem_Click!);
 
             // trayContextMenu
             trayContextMenu.Items.AddRange(new ToolStripItem[] {
-                traySettingsMenuItem,
-                trayExitMenuItem
+                traySettingsMenuItem!,
+                trayExitMenuItem!
             });
 
             // MainForm
@@ -94,7 +94,7 @@ namespace DesktopHachimi
             TransparencyKey = System.Drawing.Color.Fuchsia; // 启用透明（如果GIF有透明，可设为背景色）
             BackColor = System.Drawing.Color.Fuchsia;
             ShowInTaskbar = false;
-            Controls.Add(pictureBox);
+            Controls.Add(pictureBox!);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new Size(100, 100); // 初始大小，加载GIF后调整
 
