@@ -19,8 +19,8 @@ namespace DesktopHachimi
             // Set initial position to bottom right corner of screen
             var screenWidth = Screen.PrimaryScreen.WorkingArea.Width;
             var screenHeight = Screen.PrimaryScreen.WorkingArea.Height;
-            this.StartPosition = FormStartPosition.Manual;
-            this.Location = new Point(screenWidth - 150, screenHeight - 150);
+            StartPosition = FormStartPosition.Manual;
+            Location = new Point(screenWidth - 150, screenHeight - 150);
 
             // Load configuration
             LoadConfig();
@@ -47,7 +47,7 @@ namespace DesktopHachimi
                         }
                         if (config.X.HasValue && config.Y.HasValue)
                         {
-                            this.Location = new Point(config.X.Value, config.Y.Value);
+                            Location = new Point(config.X.Value, config.Y.Value);
                         }
                     }
                 }
@@ -64,8 +64,8 @@ namespace DesktopHachimi
             {
                 GifPath = gifPath,
                 SizeScale = sizeScale,
-                X = this.Location.X,
-                Y = this.Location.Y
+                X = Location.X,
+                Y = Location.Y
             };
             var options = new JsonSerializerOptions { WriteIndented = true };
             var json = JsonSerializer.Serialize(config, options);
@@ -91,7 +91,7 @@ namespace DesktopHachimi
                 int newWidth = (int)(gifImage.Width * sizeScale);
                 int newHeight = (int)(gifImage.Height * sizeScale);
                 pictureBox.Size = new Size(newWidth, newHeight);
-                this.ClientSize = new Size(newWidth, newHeight);
+                ClientSize = new Size(newWidth, newHeight);
             }
             else
             {
@@ -154,6 +154,13 @@ namespace DesktopHachimi
         {
             SaveConfig();
             base.OnFormClosing(e);
+        }
+
+        private void notifyIcon_DoubleClick(object? sender, EventArgs e)
+        {
+            // Show window if hidden (for future minimize functionality)
+            Show();
+            WindowState = FormWindowState.Normal;
         }
     }
 

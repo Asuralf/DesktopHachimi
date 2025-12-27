@@ -31,8 +31,8 @@ namespace DesktopHachimi
             // Set initial position to screen center
             var screenWidth = Screen.PrimaryScreen.WorkingArea.Width;
             var screenHeight = Screen.PrimaryScreen.WorkingArea.Height;
-            this.StartPosition = FormStartPosition.Manual;
-            this.Location = new Point((screenWidth - this.Width) / 2, (screenHeight - this.Height) / 2);
+            StartPosition = FormStartPosition.Manual;
+            Location = new Point((screenWidth - Width) / 2, (screenHeight - Height) / 2);
         }
 
         private void selectGifButton_Click(object sender, EventArgs e)
@@ -61,8 +61,8 @@ namespace DesktopHachimi
                 SizeScale = 1.0;
             }
 
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+            DialogResult = DialogResult.OK;
+            Close();
         }
     }
 }
