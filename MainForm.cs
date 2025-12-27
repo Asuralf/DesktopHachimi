@@ -14,6 +14,12 @@ namespace DesktopHachimi
         {
             InitializeComponent();
 
+            // 设置初始位置为屏幕右下角
+            var screenWidth = Screen.PrimaryScreen.WorkingArea.Width;
+            var screenHeight = Screen.PrimaryScreen.WorkingArea.Height;
+            this.StartPosition = FormStartPosition.Manual;
+            this.Location = new Point(screenWidth - 150, screenHeight - 150);
+
             // 加载配置
             if (File.Exists(ConfigFile))
             {

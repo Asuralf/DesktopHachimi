@@ -11,6 +11,12 @@ namespace DesktopHachimi
         {
             InitializeComponent();
             SelectedPath = currentPath;
+
+            // 设置初始位置为屏幕中心
+            var screenWidth = Screen.PrimaryScreen.WorkingArea.Width;
+            var screenHeight = Screen.PrimaryScreen.WorkingArea.Height;
+            this.StartPosition = FormStartPosition.Manual;
+            this.Location = new Point((screenWidth - this.Width) / 2, (screenHeight - this.Height) / 2);
         }
 
         private void selectGifButton_Click(object sender, EventArgs e)

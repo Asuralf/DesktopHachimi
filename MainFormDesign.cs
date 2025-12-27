@@ -21,6 +21,9 @@ namespace DesktopHachimi
             this.pictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.pictureBox.ContextMenuStrip = this.contextMenu;
+            this.pictureBox.MouseDown += new System.Windows.Forms.MouseEventHandler(this.pictureBox_MouseDown);
+            this.pictureBox.MouseMove += new System.Windows.Forms.MouseEventHandler(this.pictureBox_MouseMove);
+            this.pictureBox.MouseUp += new System.Windows.Forms.MouseEventHandler(this.pictureBox_MouseUp);
 
             // contextMenu
             this.contextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
