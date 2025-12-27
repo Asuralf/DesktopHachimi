@@ -17,7 +17,7 @@ namespace DesktopHachimi
             InitializeComponent();
 
             // Set initial position to bottom right corner of screen
-            var screenWidth = Screen.PrimaryScreen.WorkingArea.Width;
+            var screenWidth = Screen.PrimaryScreen!.WorkingArea.Width;
             var screenHeight = Screen.PrimaryScreen.WorkingArea.Height;
             StartPosition = FormStartPosition.Manual;
             Location = new Point(screenWidth - 150, screenHeight - 150);

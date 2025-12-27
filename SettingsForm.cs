@@ -29,7 +29,7 @@ namespace DesktopHachimi
             sizeComboBox.SelectedIndex = sizeIndex;
 
             // Set initial position to screen center
-            var screenWidth = Screen.PrimaryScreen.WorkingArea.Width;
+            var screenWidth = Screen.PrimaryScreen!.WorkingArea.Width;
             var screenHeight = Screen.PrimaryScreen.WorkingArea.Height;
             StartPosition = FormStartPosition.Manual;
             Location = new Point((screenWidth - Width) / 2, (screenHeight - Height) / 2);
