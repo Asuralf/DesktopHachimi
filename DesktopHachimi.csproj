@@ -6,6 +6,21 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Publish settings for single-file deployment -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+
+    <!-- Trim unused code to reduce size -->
+    <TrimMode>link</TrimMode>
+    <TrimRemovableReferences>true</TrimRemovableReferences>
+
+    <!-- Disable IL trimming warnings -->
+    <NoWarn>IL2026;IL2007</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
