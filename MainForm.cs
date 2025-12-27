@@ -74,7 +74,32 @@ namespace DesktopHachimi
 
         private void LoadGif()
         {
+            Image? gifImage = null;
+
             if (File.Exists(gifPath))
+            {
+                // Load from file path
+                gifImage = Image.FromFile(gifPath);
+            }
+            else if (gifPath == "maodie.gif")
+            {
+                // Load default embedded resource
+                try
+                {
+                    var stream = System.Reflection.Assembly.GetExecutingAssembly()
+                        .GetManifestResourceStream("DesktopHachimi.maodie.gif");
+                    if (stream != null)
+                    {
+                        gifImage = Image.FromStream(stream);
+                    }
+                }
+                catch
+                {
+                    // If embedded resource fails, show error
+                }
+            }
+
+            if (gifImage != null)
             {
                 // Dispose previous image if exists
                 if (pictureBox!.Image != null)
@@ -82,8 +107,6 @@ namespace DesktopHachimi
                     pictureBox.Image.Dispose();
                 }
 
-                // Load GIF directly to preserve animation
-                var gifImage = Image.FromFile(gifPath);
                 pictureBox.Image = gifImage;
                 pictureBox.Location = new Point(0, 0);
 

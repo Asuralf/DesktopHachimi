@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="favicon.ico" />
+    <EmbeddedResource Include="maodie.gif" />
   </ItemGroup>
 
 </Project>
