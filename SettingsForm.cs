@@ -28,11 +28,29 @@ namespace DesktopHachimi
             };
             sizeComboBox.SelectedIndex = sizeIndex;
 
+            // Display current GIF file name
+            UpdateGifPathLabel();
+
             // Set initial position to screen center
             var screenWidth = Screen.PrimaryScreen!.WorkingArea.Width;
             var screenHeight = Screen.PrimaryScreen.WorkingArea.Height;
             StartPosition = FormStartPosition.Manual;
             Location = new Point((screenWidth - Width) / 2, (screenHeight - Height) / 2);
+        }
+
+        private void UpdateGifPathLabel()
+        {
+            if (!string.IsNullOrEmpty(SelectedPath))
+            {
+                var fileName = System.IO.Path.GetFileName(SelectedPath);
+                gifPathLabel.Text = fileName;
+                gifPathLabel.ForeColor = System.Drawing.Color.Black;
+            }
+            else
+            {
+                gifPathLabel.Text = "No file selected";
+                gifPathLabel.ForeColor = System.Drawing.Color.Gray;
+            }
         }
 
         private void selectGifButton_Click(object? sender, EventArgs e)
@@ -45,6 +63,7 @@ namespace DesktopHachimi
                 if (openFileDialog.ShowDialog() == DialogResult.OK)
                 {
                     SelectedPath = openFileDialog.FileName;
+                    UpdateGifPathLabel();
                 }
             }
         }
