@@ -2,29 +2,21 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net6.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
 
-    <!-- Publish settings for single-file deployment -->
+    <!-- Application Icon -->
+    <ApplicationIcon>favicon.ico</ApplicationIcon>
+
+    <!-- Publish settings: framework-dependent deployment -->
     <PublishSingleFile>true</PublishSingleFile>
-    <SelfContained>true</SelfContained>
+    <SelfContained>false</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <PublishReadyToRun>true</PublishReadyToRun>
-    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
-    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
-
-    <!-- Trim unused code to reduce size -->
-    <TrimMode>link</TrimMode>
-    <TrimRemovableReferences>true</TrimRemovableReferences>
-
-    <!-- Disable IL trimming warnings -->
-    <NoWarn>IL2026;IL2007</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="favicon.ico" />
     <EmbeddedResource Include="maodie.gif" />
   </ItemGroup>
 
